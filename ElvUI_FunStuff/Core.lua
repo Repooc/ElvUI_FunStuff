@@ -27,13 +27,15 @@ FUN.version, FUN.versionString, FUN.versionDev, FUN.versionGit = FUN:ParseVersio
 E.PopupDialogs.FUN_HARLEM_SHAKE = {
 	text = L["ElvUI needs to perform database optimizations please be patient."],
 	button1 = OKAY,
-	OnAccept = function()
+	OnAccept = function(popup)
 		if E.isMassiveShaking then
 			E:StopHarlemShake()
 		else
-			E:BeginHarlemShake()
-			return true
+			return E:BeginHarlemShake(popup)
 		end
+	end,
+	OnHide = function(popup)
+		if E.harlemShakePopup == popup then E:StopHarlemShake() end
 	end,
 	whileDead = 1,
 }
