@@ -60,3 +60,8 @@ $RECYCLE.BIN/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Generated build output
+/.release/
+__pycache__/
+*.py[cod]
