@@ -23,8 +23,8 @@ combatWatcher:SetScript('OnEvent', function()
 end)
 
 local function CanAnimate(object)
-	-- Protected targets cannot reliably stop once combat lockdown begins.
-	if not object or object:IsForbidden() or object:IsProtected() then return false end
+	-- Protected frames are eligible outside combat; start/transition guards enforce that.
+	if not object or object:IsForbidden() then return false end
 	if object.HasSecretValues and object:HasSecretValues() then return false end
 	if object.HasAnySecretAspect and object:HasAnySecretAspect() then return false end
 	return true
