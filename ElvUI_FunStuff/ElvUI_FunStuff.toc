@@ -14,5 +14,7 @@ Profile.lua
 Media\SharedMedia.lua
 Core.lua
 Locales\Load_Locales.xml
+Layouts\HelloKitty.lua
+Layouts\Tukui.lua
 Modules\Load_Modules.xml
 Options.lua
