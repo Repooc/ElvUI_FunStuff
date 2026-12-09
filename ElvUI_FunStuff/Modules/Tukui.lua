@@ -34,6 +34,9 @@ do
 
 		local style = db.useStyle and db.style or self.db.customGlow.style
 		local glow = LCG.startList[style]
+		if frames[self] and frames[self] ~= style then
+			self:HideGlow()
+		end
 
 		if glow then
 			local color = db.useColor and db.color or self.db.customGlow.color
@@ -57,14 +60,15 @@ do
 				glow(self, checkedColor, arg3, arg4, nil, arg6, nil, nil, arg9, nil, arg11)
 			end
 
-			frames[self] = true
+			frames[self] = style
 		end
 	end
 
 	function MixinTable:HideGlow(style)
 		local line = self.line
 		local db = self.db[line].customGlow
-		style = style or db.useStyle and db.style or self.db.customGlow.style
+		-- Settings may already belong to a different profile or glow style.
+		style = style or frames[self] or db.useStyle and db.style or self.db.customGlow.style
 
 		local glow = LCG.stopList[style]
 
@@ -227,7 +231,7 @@ function FUN:UpdateLines(which)
 	lines.horizontal:SetBackdropBorderColor(db.horizontal.borderColor.r, db.horizontal.borderColor.g, db.horizontal.borderColor.b, db.horizontal.borderColor.a)
 	lines.horizontal:SetBackdropColor(db.horizontal.backdropColor.r, db.horizontal.backdropColor.g, db.horizontal.backdropColor.b, db.horizontal.backdropColor.a)
 	lines.horizontal.db = db
-	if db.horizontal.useCustomGlow then
+	if db.enable and db.horizontal.useCustomGlow then
 		lines.horizontal:ShowGlow()
 	else
 		lines.horizontal:HideGlow()
@@ -237,7 +241,7 @@ function FUN:UpdateLines(which)
 	lines.left:SetBackdropBorderColor(db.left.borderColor.r, db.left.borderColor.g, db.left.borderColor.b, db.left.borderColor.a)
 	lines.left:SetBackdropColor(db.left.backdropColor.r, db.left.backdropColor.g, db.left.backdropColor.b, db.left.backdropColor.a)
 	lines.left.db = db
-	if db.left.useCustomGlow then
+	if db.enable and db.left.useCustomGlow then
 		lines.left:ShowGlow()
 	else
 		lines.left:HideGlow()
@@ -252,7 +256,7 @@ function FUN:UpdateLines(which)
 	lines.right:SetBackdropBorderColor(db.right.borderColor.r, db.right.borderColor.g, db.right.borderColor.b, db.right.borderColor.a)
 	lines.right:SetBackdropColor(db.right.backdropColor.r, db.right.backdropColor.g, db.right.backdropColor.b, db.right.backdropColor.a)
 	lines.right.db = db
-	if db.right.useCustomGlow then
+	if db.enable and db.right.useCustomGlow then
 		lines.right:ShowGlow()
 	else
 		lines.right:HideGlow()
