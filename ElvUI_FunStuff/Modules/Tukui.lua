@@ -733,7 +733,7 @@ local function CreateLines(which)
 	Mixin(LeftLine, MixinTable)
 	-- LeftLine:CreateShadow(2)
 
-	local LeftCube = CreateFrame('Frame', 'nil', LeftLine)
+	local LeftCube = CreateFrame('Frame', nil, LeftLine)
 	LeftCube:SetTemplate(nil, nil, true)
 	LeftCube:SetSize(10, 10)
 	LeftCube:Point(isTop and 'TOP' or 'BOTTOM', LeftLine, isTop and 'BOTTOM' or 'TOP', 0, E.PixelMode and 0 or E.Border)
@@ -826,10 +826,14 @@ end
 
 function FUN:UpdateTukuiPanels()
 	if not _G.TukuiBottomLine then CreateBottomTukuiPanels() end
+	local chat = E.db.chat
+	_G.TukuiBottomLeftVerticalLine:SetHeight(chat.panelHeight or 180)
+	_G.TukuiBottomRightVerticalLine:SetHeight(chat.separateSizes and chat.panelHeightRight or chat.panelHeight or 180)
 	_G.TukuiBottomLine:SetShown(E.db.fun.tukui.enable)
 end
 
 function FUN:InitializeTukui()
+	FUN:SecureHook(E:GetModule('Chat'), 'PositionChats', 'UpdateTukuiPanels')
 	if not E.db.fun.tukui.enable then return end
 	FUN:Print("|cffFF8000Tukui|r: |cff00FF00Enabled|r")
 	FUN:UpdateTukuiPanels()
