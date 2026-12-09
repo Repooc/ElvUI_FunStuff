@@ -12,15 +12,20 @@ FUN.Title = GetAddOnMetadata(AddOnName, 'Title')
 FUN.RequiredVersion = 16.04
 
 function FUN:ParseVersionString()
-	local version = GetAddOnMetadata(AddOnName, 'Version')
-	local prevVersion = GetAddOnMetadata(AddOnName, 'X-PreviousVersion')
-	if strfind(version, 'project%-version') then
+	local version = GetAddOnMetadata(AddOnName, 'Version') or ''
+	local prevVersion = GetAddOnMetadata(AddOnName, 'X-PreviousVersion') or '0.0.0'
+	if version == '' or strfind(version, 'project%-version') then
 		return prevVersion, prevVersion..'-git', nil, true
-	else
-		local release, extra = strmatch(version, '^v?([%d.]+)(.*)')
-		-- Keep version identifiers intact, including patch numbers and trailing zeros.
+	end
+
+	local release, extra = strmatch(version, '^v?(%d[%d.]*)(.*)')
+	if release and not strfind(release, '%.%.') and not strfind(release, '%.$') and (extra == '' or strfind(extra, '^[-+]')) then
+		-- Keep profile names stable while displaying the complete packaged build version.
 		return release, release..extra, extra ~= ''
 	end
+
+	-- Packager can use a bare commit hash when no release tag is available.
+	return prevVersion, version, true
 end
 
 FUN.version, FUN.versionString, FUN.versionDev, FUN.versionGit = FUN:ParseVersionString()
@@ -101,7 +106,7 @@ end
 function FUN:Initialize()
 	if VersionCheck() then return end
 
-	EP:RegisterPlugin(AddOnName, GetOptions)
+	EP:RegisterPlugin(AddOnName, GetOptions, nil, FUN.versionString)
 	LoadCommands()
 	UpdateClassColorEntries()
 

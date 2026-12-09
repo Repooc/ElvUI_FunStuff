@@ -222,8 +222,10 @@ local function configTable()
 	local rrp = GetMainCategory()
 
 	--* Plugin Section
-	local fun = ACH:Group(gsub(FUN.Title, "^.-|r%s", ""), nil, 6, 'tab', nil, nil)
+	local title = gsub(FUN.Title, "^.-|r%s", "")
+	local fun = ACH:Group(title, nil, 6, 'tab', nil, nil)
 	rrp.args.fun = fun
+	fun.args.version = ACH:Header(title..' — |cff99ff33'..FUN.versionString..'|r', 0)
 
 	local Options = ACH:Group(L["Options"], nil, 90, 'tab', function(info) return E.db.fun[info[#info-1]][info[#info]] end, function(info, value) E.db.fun[info[#info-1]][info[#info]] = value FUN:UpdateOptions() end)
 	fun.args.options = Options
