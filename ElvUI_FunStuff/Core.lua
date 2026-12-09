@@ -18,7 +18,8 @@ function FUN:ParseVersionString()
 		return prevVersion, prevVersion..'-git', nil, true
 	else
 		local release, extra = strmatch(version, '^v?([%d.]+)(.*)')
-		return tonumber(release), release..extra, extra ~= ''
+		-- Keep version identifiers intact, including patch numbers and trailing zeros.
+		return release, release..extra, extra ~= ''
 	end
 end
 
