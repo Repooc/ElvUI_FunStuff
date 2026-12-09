@@ -102,18 +102,19 @@ FUN.installTable = {
 				_G.PluginInstallFrame.Option1:Hide()
 				_G.PluginInstallFrame.Option2:Hide()
 			end
-			_G.PluginInstallFrame.Option1:SetText(L["Create New Profile"])
+			_G.PluginInstallFrame.Option1:SetText(L["Install Full Layout"])
 
 			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
 			if temp.layout and FUN.availLayouts[temp.layout] then
-				_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', format(L["You can choose to \"|cff1784d1Create New Profile|r\" which will create a new profile labeled as \"%s v|cff1784d1%s|r\"."], FUN.availLayouts[temp.layout].name, FUN.version)))
+				_G.PluginInstallFrame.Desc1:SetText(format(L["Full layout installs settings and frame positions into |cffFFD100%s|r, plus some character settings. Existing profiles require confirmation."], FUN.availLayouts[temp.layout].profileName))
 			else
 				_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["You can click the previous button below to go back and choose a layout/theme, or click continue without importing one."]))
 			end
+			_G.PluginInstallFrame.Desc2:SetText(temp.layout == 'hellokitty' and L["Apply Theme changes colors and chat textures in your current profile and enables dancing kittys. Frame positions and character settings stay unchanged."] or '')
 			_G.PluginInstallFrame.Desc3:SetText(strjoin('', '|cffFFD100', L["Importance: |cffFF3333High|r"]))
 
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', function() profileCheck(temp) end)
-			_G.PluginInstallFrame.Option2:SetText(L["Apply To Current Profile"])
+			_G.PluginInstallFrame.Option2:SetText(L["Apply Theme"])
 			_G.PluginInstallFrame.Option2:SetScript('OnClick', function()
 				if temp.layout == 'hellokitty' then
 					FUN:RequestProfile(temp.layout, false, ProfileInstalled)

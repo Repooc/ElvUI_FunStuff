@@ -228,25 +228,25 @@ local function configTable()
 	local Options = ACH:Group(L["Options"], nil, 90, 'tab', function(info) return E.db.fun[info[#info-1]][info[#info]] end, function(info, value) E.db.fun[info[#info-1]][info[#info]] = value FUN:UpdateOptions() end)
 	fun.args.options = Options
 
-	local Harlem = ACH:Group('|cffFFD100Harlem Shake|r', "this is a test desc to see how well this handles long as messages and just keep on going.  i don't know if i will use it but best to be safe than sorry.", 5, nil, nil, nil)
+	local Harlem = ACH:Group('|cffFFD100Harlem Shake|r', nil, 5, nil, nil, nil)
 	Options.args.harlem = Harlem
 	Harlem.inline = true
-	Harlem.args.runHarlemShake = ACH:Execute(L["Run Harlem Shake"], nil, 1, function() E:HarlemShakeToggle() end, nil, nil, 200)
+	Harlem.args.runHarlemShake = ACH:Execute(L["Run Harlem Shake"], L["Available outside instances while out of combat. Stops when entering combat or an instance."], 1, function() E:HarlemShakeToggle() end, nil, nil, 200)
 
 	local Kitty = ACH:Group('|cffDF4CBCHello Kitty|r', nil, 10, nil, nil, nil)
 	Options.args.hellokitty = Kitty
 	Kitty.inline = true
 	Kitty.args.enable = ACH:Toggle(L["Show Dancing Kittys!"], nil, 0)
 	Kitty.args.spacer = ACH:Spacer(1, 'full')
-	Kitty.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, SetupNewProfile, nil, nil, 200)
-	Kitty.args.applyToProfile = ACH:Execute(L["Apply To Current Profile"], nil, 6, SetupNewProfile, nil, nil, 200)
+	Kitty.args.newProfile = ACH:Execute(L["Install Full Layout"], L["Install settings and frame positions in a named profile. Some character settings also change. Existing profiles require confirmation."], 5, SetupNewProfile, nil, nil, 200)
+	Kitty.args.applyToProfile = ACH:Execute(L["Apply Theme"], L["Apply Theme changes colors and chat textures in your current profile and enables dancing kittys. Frame positions and character settings stay unchanged."], 6, SetupNewProfile, nil, nil, 200)
 
 	local Tukui = ACH:Group('|cffFF8000Tukui|r', nil, 10)
 	Options.args.tukui = Tukui
 	Tukui.inline = true
 	Tukui.args.enable = ACH:Toggle(L["Show Tukui Bars"], nil, 0)
 	Tukui.args.spacer = ACH:Spacer(1, 'full')
-	Tukui.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, SetupNewProfile, nil, nil, 200)
+	Tukui.args.newProfile = ACH:Execute(L["Install Full Layout"], L["Install settings and frame positions in a named profile. Some character settings also change. Existing profiles require confirmation."], 5, SetupNewProfile, nil, nil, 200)
 
 	local Lines = ACH:Group(L["|cffFF8000Tukui|r Lines"], nil, 0, 'tab', function(info) return E.db.fun[info[#info-1]][info[#info]] end, function(info, value) E.db.fun[info[#info-1]][info[#info]] = value FUN:UpdateOptions() end)
 	fun.args.lines = Lines

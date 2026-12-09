@@ -3,6 +3,12 @@ local L = ElvUI[1].Libs.ACL:NewLocale('ElvUI', 'enUS', true, true)
 
 L["|cffFF3333Warning:|r You already have a profile named, |cffFFD100%s|r.\n\nClick \"Overwrite\" to overwrite the profile or click \"Cancel\" to cancel the operation."] = true
 L["Apply To Current Profile"] = true
+L["Apply Theme"] = true
+L["Install Full Layout"] = true
+L["Install settings and frame positions in a named profile. Some character settings also change. Existing profiles require confirmation."] = true
+L["Full layout installs settings and frame positions into |cffFFD100%s|r, plus some character settings. Existing profiles require confirmation."] = true
+L["Apply Theme changes colors and chat textures in your current profile and enables dancing kittys. Frame positions and character settings stay unchanged."] = true
+L["Available outside instances while out of combat. Stops when entering combat or an instance."] = true
 L["Choose Layout"] = true
 L["Configure Layout"] = true
 L["Create New Profile"] = true
