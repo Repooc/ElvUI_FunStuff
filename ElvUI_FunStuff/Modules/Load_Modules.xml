@@ -1,4 +1,5 @@
 <Ui xmlns='http://www.blizzard.com/wow/ui/'>
+	<Script file='Profiles.lua'/>
 	<Script file='Installer.lua'/>
 	<Script file='HarlemShake.lua'/>
 	<Script file='HelloKitty.lua'/>

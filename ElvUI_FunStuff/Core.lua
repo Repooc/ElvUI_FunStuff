@@ -48,41 +48,6 @@ E.PopupDialogs.FUN_CONFIG_RL = {
 	showAlert = true,
 }
 
-E.PopupDialogs.FUN_PROFILE_WARNING = {
-	button1 = L["OVERWRITE"],
-	button2 = L["CANCEL"],
-	OnAccept = function(_, data)
-		if not data or not data.layout then return end
-		if data.layout == 'tukui' then
-			FUN:SetupTukuiProfile(true)
-			_G.PluginInstallStepComplete.message = '|cffff8000Tukui|r: |cff00FF00'..L["Profile Imported"]..'|r'
-		elseif data.layout == 'hellokitty' then
-			FUN:SetupHelloKitty(true)
-			_G.PluginInstallStepComplete.message = '|cffDF4CBCHello Kitty|r: |cff00FF00'..L["Profile Imported"]..'|r'
-		end
-		_G.PluginInstallStepComplete:Show()
-		_G.PluginInstallFrame.Next:Click()
-	end,
-	whileDead = 1,
-	hideOnEscape = false,
-	showAlert = true,
-}
-
-FUN.availLayouts = {
-	hellokitty = {
-		name = '|cffDF4CBCHello Kitty|r',
-		profileName = 'Hello Kitty v'..FUN.version,
-		newProfileFunc = FUN.SetupHelloKitty,
-		installMessage = '|cffDF4CBCHello Kitty|r: |cff00FF00'..L["Profile Imported"]..'|r'
-	},
-	tukui = {
-		name = '|cffFF8000Tukui|r',
-		profileName = 'Tukui v'..FUN.version,
-		newProfileFunc = FUN.SetupTukuiProfile,
-		installMessage = '|cffff8000Tukui|r: |cff00FF00'..L["Profile Imported"]..'|r'
-	},
-}
-
 function FUN:Print(...)
 	(E.db and _G[E.db.general.messageRedirect] or _G.DEFAULT_CHAT_FRAME):AddMessage(strjoin('', '|cff1784d1[|r|cFF16C3F2Fun|rStuff|cff1784d1]|r ', ...)) -- I put DEFAULT_CHAT_FRAME as a fail safe.
 end

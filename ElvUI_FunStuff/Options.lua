@@ -26,31 +26,9 @@ sort(TESTERS, SortList)
 local DEVELOPER_STRING = table.concat(DEVELOPERS, '|n')
 local TESTER_STRING = table.concat(TESTERS, '|n')
 
-local function SetupNewProfile(info, value)
-	if not info or not value or not FUN.availLayouts[info[#info-1]] then return end
-	local tempName = FUN.availLayouts[info[#info-1]].profileName
-	local currentProfile = E.data:GetCurrentProfile()
-	local warning = false
-	local newProfile = info[#info] == 'newProfile'
-
-	if currentProfile == tempName then
-		warning = true
-	else
-		for _ ,v in pairs(E.data:GetProfiles()) do
-			if v == currentProfile then
-				warning = true
-				break
-			end
-		end
-	end
-
-	if warning then
-		E.PopupDialogs.FUN_PROFILE_WARNING.text = format(L["|cffFF3333Warning:|r You already have a profile named, |cffFFD100%s|r.\n\nClick \"Overwrite\" to overwrite the profile or click \"Cancel\" to cancel the operation."], tempName)
-		E:StaticPopup_Show('FUN_PROFILE_WARNING', nil, nil, {layout = info[#info-1]})
-	else
-		FUN.availLayouts[info[#info-1]].newProfileFunc(newProfile)
-		ReloadUI()
-	end
+local function SetupNewProfile(info)
+	if not info then return end
+	FUN:RequestProfile(info[#info-1], info[#info] == 'newProfile', function() ReloadUI() end)
 end
 
 local function cubeActionGroup(info, which, line, ...)
@@ -262,15 +240,15 @@ local function configTable()
 	Kitty.inline = true
 	Kitty.args.enable = ACH:Toggle(L["Show Dancing Kittys!"], nil, 0)
 	Kitty.args.spacer = ACH:Spacer(1, 'full')
-	Kitty.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, function(info, value) SetupNewProfile(info, value) end, nil, nil, 200)
-	Kitty.args.applyToProfile = ACH:Execute(L["Apply To Current Profile"], nil, 6, function(info, value) SetupNewProfile(info, value) end, nil, nil, 200)
+	Kitty.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, SetupNewProfile, nil, nil, 200)
+	Kitty.args.applyToProfile = ACH:Execute(L["Apply To Current Profile"], nil, 6, SetupNewProfile, nil, nil, 200)
 
 	local Tukui = ACH:Group('|cffFF8000Tukui|r', nil, 10)
 	Options.args.tukui = Tukui
 	Tukui.inline = true
 	Tukui.args.enable = ACH:Toggle(L["Show Tukui Bars"], nil, 0)
 	Tukui.args.spacer = ACH:Spacer(1, 'full')
-	Tukui.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, function(info, value) SetupNewProfile(info, value) end, nil, nil, 200)
+	Tukui.args.newProfile = ACH:Execute(L["Create New Profile"], nil, 5, SetupNewProfile, nil, nil, 200)
 
 	local Lines = ACH:Group(L["|cffFF8000Tukui|r Lines"], nil, 0, 'tab', function(info) return E.db.fun[info[#info-1]][info[#info]] end, function(info, value) E.db.fun[info[#info-1]][info[#info]] = value FUN:UpdateOptions() end)
 	fun.args.lines = Lines

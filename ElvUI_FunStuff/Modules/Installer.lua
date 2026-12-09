@@ -26,32 +26,18 @@ if PI.SetPage then
 	hooksecurefunc(PI, 'SetPage', SetPage)
 end
 
+local function ProfileInstalled(layout, newProfile)
+	_G.PluginInstallStepComplete.message = newProfile and layout.installMessage or layout.name..': |cff00FF00'..L["Profile Updated"]..'|r'
+	_G.PluginInstallStepComplete:Show()
+	_G.PluginInstallFrame.Next:Click()
+end
+
 local function profileCheck(data)
-	if not data then _G.PluginInstallFrame.Prev:Click() return end
-	local tempName = FUN.availLayouts[data.layout].profileName
-	local currentProfile = E.data:GetCurrentProfile()
-	local warning = false
-
-	if currentProfile == tempName then
-		warning = true
-	else
-		for _ ,v in pairs(E.data:GetProfiles()) do
-			if v == currentProfile then
-				warning = true
-				break
-			end
-		end
+	if not data or not FUN.availLayouts[data.layout] then
+		_G.PluginInstallFrame.Prev:Click()
+		return
 	end
-
-	if warning then
-		E.PopupDialogs.FUN_PROFILE_WARNING.text = format(L["|cffFF3333Warning:|r You already have a profile named, |cffFFD100%s|r.\n\nClick \"Overwrite\" to overwrite the profile or click \"Cancel\" to cancel the operation."], tempName)
-		E:StaticPopup_Show('FUN_PROFILE_WARNING', nil, nil, temp)
-	else
-		FUN.availLayouts[data.layout].newProfileFunc(true)
-		_G.PluginInstallStepComplete.message = FUN.availLayouts[data.layout].installMessage
-		_G.PluginInstallStepComplete:Show()
-		_G.PluginInstallFrame.Next:Click()
-	end
+	FUN:RequestProfile(data.layout, true, ProfileInstalled)
 end
 
 FUN.installTable = {
@@ -130,10 +116,7 @@ FUN.installTable = {
 			_G.PluginInstallFrame.Option2:SetText(L["Apply To Current Profile"])
 			_G.PluginInstallFrame.Option2:SetScript('OnClick', function()
 				if temp.layout == 'hellokitty' then
-					FUN:SetupHelloKitty()
-					_G.PluginInstallStepComplete.message = '|cffDF4CBCHello Kitty|r: |cff00FF00'..L["Profile Updated"]..'|r'
-					_G.PluginInstallStepComplete:Show()
-					_G.PluginInstallFrame.Next:Click()
+					FUN:RequestProfile(temp.layout, false, ProfileInstalled)
 				end
 			end)
 
