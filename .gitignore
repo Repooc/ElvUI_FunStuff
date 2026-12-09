@@ -65,3 +65,5 @@ $RECYCLE.BIN/
 /.release/
 __pycache__/
 *.py[cod]
+
+/tests/
