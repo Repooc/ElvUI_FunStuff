@@ -26,7 +26,7 @@ local function ApplyProfile(data)
 end
 
 E.PopupDialogs.FUN_PROFILE_WARNING = {
-	button1 = L["OVERWRITE"],
+	button1 = L["Apply Changes"],
 	button2 = L["CANCEL"],
 	OnAccept = function(_, data)
 		if data and FUN.availLayouts[data.layout] then
@@ -56,7 +56,11 @@ function FUN:RequestProfile(layoutKey, newProfile, onComplete)
 	-- Keep the pending choice separate from the installer's mutable selection.
 	local data = { layout = layoutKey, newProfile = newProfile, onComplete = onComplete }
 	if exists then
-		E.PopupDialogs.FUN_PROFILE_WARNING.text = format(L["|cffFF3333Warning:|r You already have a profile named, |cffFFD100%s|r.\n\nClick \"Overwrite\" to overwrite the profile or click \"Cancel\" to cancel the operation."], profileName)
+		if newProfile then
+			E.PopupDialogs.FUN_PROFILE_WARNING.text = format(L["Apply this full layout to profile |cffFFD100%s|r?\n\nThis replaces matching settings and frame positions and changes some character settings. Other profile settings may remain."], profileName)
+		else
+			E.PopupDialogs.FUN_PROFILE_WARNING.text = L["Apply the Hello Kitty theme to your current profile?\n\nThis changes colors and chat textures and enables dancing kitties. Frame positions and character settings stay unchanged."]
+		end
 		E:StaticPopup_Show('FUN_PROFILE_WARNING', nil, nil, data)
 	else
 		ApplyProfile(data)

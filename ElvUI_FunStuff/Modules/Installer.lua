@@ -37,10 +37,10 @@ FUN.installTable = {
 	Pages = {
 		[1] = function()
 			_G.PluginInstallTutorialImage:SetTexture('')
-			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
+			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Welcome to FunStuff"]))
 			_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["FUNSTUFF_INSTALL_WELCOME"]))
 			_G.PluginInstallFrame.Desc2:SetText(needsReload and L["A full layout has already been installed. Finish and Reload applies the remaining changes."] or L["Choose Skip Setup to keep your current layout and close this wizard. You can configure FunStuff later in ElvUI options."])
-			_G.PluginInstallFrame.Desc4:SetText(strjoin('', '|cffFFD100', L["Please press the continue button to go onto the next step."]))
+			_G.PluginInstallFrame.Desc4:SetText(L["Choose Continue to explore layouts and optional effects."])
 
 			_G.PluginInstallFrame.Option1:Show()
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', InstallComplete)
@@ -52,9 +52,9 @@ FUN.installTable = {
 		[2] = function()
 			wipe(temp)
 			_G.PluginInstallTutorialImage:SetTexture('')
-			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
-			_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["You can choose between |cffFF8000\"Tukui\"|r and |cff1784d1\"Hello Kitty\"|r layouts."]))
-			_G.PluginInstallFrame.Desc3:SetText(strjoin('', '|cffFFD100', L["Importance: |cffD3CF00Medium|r"]))
+			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Choose a Style"]))
+			_G.PluginInstallFrame.Desc1:SetText(L["Choose Hello Kitty or a Tukui-inspired layout. Selecting a style does not change your settings."])
+			_G.PluginInstallFrame.Desc3:SetText(L["You can continue without choosing a style."])
 
 			_G.PluginInstallFrame.Option1:Show()
 			_G.PluginInstallFrame.Option1:SetText('|cffDF4CBCHello Kitty|r')
@@ -92,14 +92,14 @@ FUN.installTable = {
 			end
 			_G.PluginInstallFrame.Option1:SetText(L["Install Full Layout"])
 
-			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
+			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Install or Apply"]))
 			if temp.layout and FUN.availLayouts[temp.layout] then
 				_G.PluginInstallFrame.Desc1:SetText(format(L["Full layout installs settings and frame positions into |cffFFD100%s|r, plus some character settings. Existing profiles require confirmation."], FUN.availLayouts[temp.layout].profileName))
 			else
-				_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["You can click the previous button below to go back and choose a layout/theme, or click continue without importing one."]))
+				_G.PluginInstallFrame.Desc1:SetText(L["Go back to choose a style, or continue without installing a layout."])
 			end
-			_G.PluginInstallFrame.Desc2:SetText(temp.layout == 'hellokitty' and L["Apply Theme changes colors and chat textures in your current profile and enables dancing kittys. Frame positions and character settings stay unchanged."] or '')
-			_G.PluginInstallFrame.Desc3:SetText(strjoin('', '|cffFFD100', L["Importance: |cffFF3333High|r"]))
+			_G.PluginInstallFrame.Desc2:SetText(temp.layout == 'hellokitty' and L["Apply Theme changes colors and chat textures in your current profile and enables dancing kitties. Frame positions and character settings stay unchanged."] or '')
+			_G.PluginInstallFrame.Desc3:SetText(L["These choices change saved settings. Back up your profile and character settings first."])
 
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', function() profileCheck(temp) end)
 			_G.PluginInstallFrame.Option2:SetText(L["Apply Theme"])
@@ -118,13 +118,13 @@ FUN.installTable = {
 		end,
 		[4] = function()
 			_G.PluginInstallTutorialImage:SetTexture('')
-			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
-			_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["If you decided to not create a new profile or apply the whole Hello Kitty theme, you can always have just the dancing kittys instead!"]))
-			_G.PluginInstallFrame.Desc2:SetText(strjoin('', '|cffFFD100', L["If you are in a rush for some dancing kittys and don't feel like going through the config, the button below will allow you to quickly enable them so you can get back to what you were doing!"]))
-			_G.PluginInstallFrame.Desc3:SetText(L["Importance: |cFF33FF33Low|r"])
+			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Dancing Kitties"]))
+			_G.PluginInstallFrame.Desc1:SetText(L["Show dancing kitties without installing a layout or applying the Hello Kitty theme."])
+			_G.PluginInstallFrame.Desc2:SetText(L["Use the button below to turn them on or off. You can also change this in FunStuff options."])
+			_G.PluginInstallFrame.Desc3:SetText('')
 
 			_G.PluginInstallFrame.Option1:Show()
-			_G.PluginInstallFrame.Option1:SetText(L["Toggle Dancing Kittys!"])
+			_G.PluginInstallFrame.Option1:SetText(L["Toggle Dancing Kitties"])
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', function()
 				if E.db.fun.hellokitty.enable then
 					E.db.fun.hellokitty.enable = false
@@ -139,8 +139,8 @@ FUN.installTable = {
 			_G.PluginInstallFrame.Option1:Point('CENTER', _G.PluginInstallFrame.tutorialImage, 0, 0)
 		end,
 		[5] = function()
-			_G.PluginInstallFrame.SubTitle:SetText(L["Installation Complete"])
-			_G.PluginInstallFrame.Desc1:SetText(L["You are now finished with the installation process. If you are in need of technical support please visit https://github.com/Repooc/ElvUI_FunStuff."])
+			_G.PluginInstallFrame.SubTitle:SetText(L["Setup Complete"])
+			_G.PluginInstallFrame.Desc1:SetText(L["FunStuff setup is complete. You can change layouts and effects later in ElvUI options."])
 			_G.PluginInstallFrame.Desc2:SetText(needsReload and L["Choose Finish and Reload to apply the remaining layout changes."] or L["Choose Finish to close setup. No reload is needed."])
 
 			_G.PluginInstallFrame.Option1:Show()
@@ -151,9 +151,9 @@ FUN.installTable = {
 	StepTitles = {
 		[1] = START,
 		[2] = L["Choose Layout"],
-		[3] = function() return temp.layout == 'hellokitty' and L["Setup Kitty Layout"] or temp.layout == 'tukui' and L["Setup Tukui Layout"] or L["Configure Layout"] end,
-		[4] = L["Misc Options"],
-		[5] = L["Finished"],
+		[3] = function() return temp.layout == 'hellokitty' and L["Hello Kitty Setup"] or temp.layout == 'tukui' and L["Tukui Setup"] or L["Configure Layout"] end,
+		[4] = L["Optional Effects"],
+		[5] = L["Finish"],
 	},
 	StepTitlesColor = {1,0.82,0},
 }

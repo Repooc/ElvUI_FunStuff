@@ -113,12 +113,12 @@ local function GetOptionsTable_Line(which, line, order)
 	local config = ACH:Group(lines[line].name, nil, order, nil, function(info) local db = E.db.fun.lines[which] return db[line][info[#info]] end, function(info, value) local db = E.db.fun.lines[which] db[line][info[#info]] = value FUN:UpdateOptions() end, function(info) local db = E.db.fun.lines[which] if lines[info[#info]] then return false else return not db.enable end end)
 	config.args.header1 = ACH:Header(L["Line Settings"], 0)
 	if line == 'left' or line == 'right' then
-		config.args.xOffset = ACH:Range(L["xOffset"], format(L["This will adjust the %s vertical line's distance from the edge of the screen, which determines the length of the horizontal line as well."], lines[line].name), 1, lines[line].xOffset.values)
+		config.args.xOffset = ACH:Range(L["Horizontal Offset"], format(L["This will adjust the %s vertical line's distance from the edge of the screen, which determines the length of the horizontal line as well."], lines[line].name), 1, lines[line].xOffset.values)
 		config.args.length = ACH:Range(L["Length"], nil, 2, { softMin = 5, min = 2, softMax = 250, max = 500, step = 1 })
 	elseif line == 'horizontal' then
-		config.args.yOffset = ACH:Range(L["yOffset"], L["This will adjust the Horizontal line's distance from the edge of the screen."], 1, lines[line][which].yOffset.values)
+		config.args.yOffset = ACH:Range(L["Vertical Offset"], L["This will adjust the Horizontal line's distance from the edge of the screen."], 1, lines[line][which].yOffset.values)
 	end
-	config.args.width = ACH:Range(L["Width"], L["Determines the thickness of the line."], 3, { softMin = 2, min = 2, softMax = 50, max = 100, step = 1 })
+	config.args.width = ACH:Range(L["Thickness"], L["Thickness of the line."], 3, { softMin = 2, min = 2, softMax = 50, max = 100, step = 1 })
 	config.args.spacer1 = ACH:Spacer(4, 'full')
 	config.args.borderColor = ACH:Color(L["Border Color"], nil, 5, true, nil, function(info) local db = E.db.fun.lines[which] local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
 	config.args.backdropColor = ACH:Color(L["Backdrop Color"], nil, 6, true, nil, function(info) local db = E.db.fun.lines[which] local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
@@ -236,15 +236,15 @@ local function configTable()
 	local Kitty = ACH:Group('|cffDF4CBCHello Kitty|r', nil, 10, nil, nil, nil)
 	Options.args.hellokitty = Kitty
 	Kitty.inline = true
-	Kitty.args.enable = ACH:Toggle(L["Show Dancing Kittys!"], nil, 0)
+	Kitty.args.enable = ACH:Toggle(L["Show Dancing Kitties"], nil, 0)
 	Kitty.args.spacer = ACH:Spacer(1, 'full')
 	Kitty.args.newProfile = ACH:Execute(L["Install Full Layout"], L["Install settings and frame positions in a named profile. Some character settings also change. Existing profiles require confirmation."], 5, SetupNewProfile, nil, nil, 200)
-	Kitty.args.applyToProfile = ACH:Execute(L["Apply Theme"], L["Apply Theme changes colors and chat textures in your current profile and enables dancing kittys. Frame positions and character settings stay unchanged."], 6, SetupNewProfile, nil, nil, 200)
+	Kitty.args.applyToProfile = ACH:Execute(L["Apply Theme"], L["Apply Theme changes colors and chat textures in your current profile and enables dancing kitties. Frame positions and character settings stay unchanged."], 6, SetupNewProfile, nil, nil, 200)
 
 	local Tukui = ACH:Group('|cffFF8000Tukui|r', nil, 10)
 	Options.args.tukui = Tukui
 	Tukui.inline = true
-	Tukui.args.enable = ACH:Toggle(L["Show Tukui Bars"], nil, 0)
+	Tukui.args.enable = ACH:Toggle(L["Show Tukui Panels"], L["Show the bottom decorative line and corner cubes."], 0)
 	Tukui.args.spacer = ACH:Spacer(1, 'full')
 	Tukui.args.newProfile = ACH:Execute(L["Install Full Layout"], L["Install settings and frame positions in a named profile. Some character settings also change. Existing profiles require confirmation."], 5, SetupNewProfile, nil, nil, 200)
 
