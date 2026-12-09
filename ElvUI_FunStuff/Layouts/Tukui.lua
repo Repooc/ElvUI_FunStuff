@@ -553,5 +553,4 @@ function FUN:SetupTukuiProfile(newProfile)
 	E:UpdateAll()
 	-- FUN:Print(L["Profile has been setup and loaded."])
 
-	E:StaticPopup_Show('FUN_CONFIG_RL')
 end

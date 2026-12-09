@@ -28,7 +28,7 @@ local TESTER_STRING = table.concat(TESTERS, '|n')
 
 local function SetupNewProfile(info)
 	if not info then return end
-	FUN:RequestProfile(info[#info-1], info[#info] == 'newProfile', function() ReloadUI() end)
+	FUN:RequestProfile(info[#info-1], info[#info] == 'newProfile', function(_, newProfile) if newProfile then ReloadUI() end end)
 end
 
 local function cubeActionGroup(info, which, line, ...)

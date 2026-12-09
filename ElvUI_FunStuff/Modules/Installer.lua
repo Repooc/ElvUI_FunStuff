@@ -2,31 +2,19 @@ local E, L = unpack(ElvUI)
 local FUN = E:GetModule('ElvUI_FunStuff')
 local PI = E:GetModule('PluginInstaller')
 
-local type = type
-
 local temp = {}
+local needsReload = false
 
 local function InstallComplete()
 	E.private.fun.install_complete = FUN.version
-	if GetCVarBool('Sound_EnableMusic') then StopMusic() end
-	ReloadUI()
-end
-
--- Adds the ability for StepTitles table to have a function to return dynamic text like we do in this plugin (Look at step 3 for an example.)
-local function SetPage()
-	local f = _G.PluginInstallFrame
-	if f.StepTitles then
-		for i = 1, #f.side.Lines do
-			f.side.Lines[i].text:SetText(type(f.StepTitles[i]) == 'function' and f.StepTitles[i]() or f.StepTitles[i])
-		end
+	PI:CloseInstall()
+	if needsReload then
+		ReloadUI()
 	end
 end
 
-if PI.SetPage then
-	hooksecurefunc(PI, 'SetPage', SetPage)
-end
-
 local function ProfileInstalled(layout, newProfile)
+	needsReload = needsReload or newProfile
 	_G.PluginInstallStepComplete.message = newProfile and layout.installMessage or layout.name..': |cff00FF00'..L["Profile Updated"]..'|r'
 	_G.PluginInstallStepComplete:Show()
 	_G.PluginInstallFrame.Next:Click()
@@ -51,12 +39,12 @@ FUN.installTable = {
 			_G.PluginInstallTutorialImage:SetTexture('')
 			_G.PluginInstallFrame.SubTitle:SetText(strjoin('', '|cffFF3333', L["Read Before Clicking!!!"]))
 			_G.PluginInstallFrame.Desc1:SetText(strjoin('', '|cffFFD100', L["FUNSTUFF_INSTALL_WELCOME"]))
-			_G.PluginInstallFrame.Desc2:SetText(strjoin('', '|cffFFD100', L["If you choose to not import any of the profiles for now, you may click the \"Skip Process\" button to close the installation wizard."]))
+			_G.PluginInstallFrame.Desc2:SetText(needsReload and L["A full layout has already been installed. Finish and Reload applies the remaining changes."] or L["Choose Skip Setup to keep your current layout and close this wizard. You can configure FunStuff later in ElvUI options."])
 			_G.PluginInstallFrame.Desc4:SetText(strjoin('', '|cffFFD100', L["Please press the continue button to go onto the next step."]))
 
 			_G.PluginInstallFrame.Option1:Show()
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', InstallComplete)
-			_G.PluginInstallFrame.Option1:SetText(L["Skip Process"])
+			_G.PluginInstallFrame.Option1:SetText(needsReload and L["Finish and Reload"] or L["Skip Setup"])
 			_G.PluginInstallFrame.Option1:Size(160, 30)
 			_G.PluginInstallFrame.Option1:ClearAllPoints()
 			_G.PluginInstallFrame.Option1:Point('CENTER', _G.PluginInstallFrame.tutorialImage, 0, 0)
@@ -153,11 +141,11 @@ FUN.installTable = {
 		[5] = function()
 			_G.PluginInstallFrame.SubTitle:SetText(L["Installation Complete"])
 			_G.PluginInstallFrame.Desc1:SetText(L["You are now finished with the installation process. If you are in need of technical support please visit https://github.com/Repooc/ElvUI_FunStuff."])
-			_G.PluginInstallFrame.Desc2:SetText(L["Please click the button below so you can setup variables and ReloadUI."])
+			_G.PluginInstallFrame.Desc2:SetText(needsReload and L["Choose Finish and Reload to apply the remaining layout changes."] or L["Choose Finish to close setup. No reload is needed."])
 
 			_G.PluginInstallFrame.Option1:Show()
 			_G.PluginInstallFrame.Option1:SetScript('OnClick', InstallComplete)
-			_G.PluginInstallFrame.Option1:SetText(L["Finished"])
+			_G.PluginInstallFrame.Option1:SetText(needsReload and L["Finish and Reload"] or L["Finish"])
 		end,
 	},
 	StepTitles = {

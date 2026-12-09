@@ -60,3 +60,12 @@ L["You can click the previous button below to go back and choose a layout/theme,
 -- L["Style"]
 -- L["Support"]
 -- L["Ticket Tracker"]
+
+L["A full layout has already been installed. Finish and Reload applies the remaining changes."] = true
+L["Choose Finish and Reload to apply the remaining layout changes."] = true
+L["Choose Finish to close setup. No reload is needed."] = true
+L["Choose Skip Setup to keep your current layout and close this wizard. You can configure FunStuff later in ElvUI options."] = true
+L["Finish"] = true
+L["Finish and Reload"] = true
+L["FunStuff requires ElvUI %s or later. Update ElvUI, then reload your UI."] = true
+L["Skip Setup"] = true

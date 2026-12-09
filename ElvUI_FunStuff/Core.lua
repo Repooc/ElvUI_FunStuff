@@ -9,7 +9,7 @@ local GetAddOnMetadata = C_AddOns.GetAddOnMetadata or GetAddOnMetadata
 
 FUN.Configs = {}
 FUN.Title = GetAddOnMetadata(AddOnName, 'Title')
-FUN.RequiredVersion = 13.78
+FUN.RequiredVersion = 16.04
 
 function FUN:ParseVersionString()
 	local version = GetAddOnMetadata(AddOnName, 'Version')
@@ -41,16 +41,6 @@ E.PopupDialogs.FUN_HARLEM_SHAKE = {
 	whileDead = 1,
 }
 
-E.PopupDialogs.FUN_CONFIG_RL = {
-	text = L["You have selected an option that will need a reload before the profile is fully installed.\n\nYou can continue to finish the installer now or you can click \"Reload Now\" so the changes take effect then finish the rest of the installer after the reload.\n\nAfter the reload finishes, you need to either click \"Skip Process\" or continue with the rest of the installer until the end and click \"Finished\"."],
-	button1 = L["RELOAD NOW"],
-	button2 = L["HIDE"],
-	OnAccept = ReloadUI,
-	whileDead = 1,
-	hideOnEscape = true,
-	showAlert = true,
-}
-
 function FUN:Print(...)
 	(E.db and _G[E.db.general.messageRedirect] or _G.DEFAULT_CHAT_FRAME):AddMessage(strjoin('', '|cff1784d1[|r|cFF16C3F2Fun|rStuff|cff1784d1]|r ', ...)) -- I put DEFAULT_CHAT_FRAME as a fail safe.
 end
@@ -75,7 +65,7 @@ end
 
 local function VersionCheck()
 	if E.version < FUN.RequiredVersion then
-		FUN:Print(format('|cffbf0008%s|r', L["This plugin requires a higher version of ElvUI, please check for an update and reload your ui."]))
+		FUN:Print(format('|cffbf0008%s|r', format(L["FunStuff requires ElvUI %s or later. Update ElvUI, then reload your UI."], FUN.RequiredVersion)))
 		return true
 	end
 end
