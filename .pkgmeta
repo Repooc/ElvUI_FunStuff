@@ -6,3 +6,12 @@ manual-changelog:
 move-folders:
     ElvUI_FunStuff/ElvUI_FunStuff: ElvUI_FunStuff
 enable-toc-creation: yes
+
+ignore:
+  - .github
+  - .gitignore
+  - .vscode
+  - README.md
+  - CHANGELOG.md
+  - tests
+  - .release
