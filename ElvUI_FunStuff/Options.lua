@@ -59,21 +59,21 @@ local function cubeActionGroup(info, which, line, ...)
 	FUN:UpdateOptions()
 end
 
+-- Options survive profile switches; resolve active settings inside each callback.
 local function GetOptionsTable_CustomGlow(which, line)
-	local db = E.db.fun.lines[which]
-	local config = ACH:Group(L["Custom Glow"], nil, 10, nil, function(info) return db[line].customGlow[info[#info]] end, function(info, value) FUN:StopAllGlows() db[line].customGlow[info[#info]] = value FUN:UpdateOptions() end, function() return not db[line].useCustomGlow end)
+	local config = ACH:Group(L["Custom Glow"], nil, 10, nil, function(info) local db = E.db.fun.lines[which] return db[line].customGlow[info[#info]] end, function(info, value) local db = E.db.fun.lines[which] FUN:StopAllGlows() db[line].customGlow[info[#info]] = value FUN:UpdateOptions() end, function() local db = E.db.fun.lines[which] return not db[line].useCustomGlow end)
 	config.inline = true
-	config.args.useStyle = ACH:Toggle(L["Custom Style"], nil, 0, nil, nil, nil, nil, nil, function() return not db.enable or not db[line].useCustomGlow end)
-	config.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = name end end return tbl end, nil, nil, nil, nil, function(info) return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useStyle end)
+	config.args.useStyle = ACH:Toggle(L["Custom Style"], nil, 0, nil, nil, nil, nil, nil, function() local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end)
+	config.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = name end end return tbl end, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useStyle end)
 	config.args.spacer1 = ACH:Spacer(2, 'full')
-	config.args.speed = ACH:Range(L["SPEED"], nil, 3, { min = -1, max = 1, softMin = -0.5, softMax = 0.5, step = .01, bigStep = .05 }, nil, nil, nil, function(info) return not db.enable or not db[line].useCustomGlow end, function(info) local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style == 'Proc Glow' end)
-	config.args.duration = ACH:Range(L["SPEED"], nil, 3, { min = 0.1, max = 2, step = 0.1 }, nil, nil, nil, nil, function(info) local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Proc Glow' end)
-	config.args.size = ACH:Range(L["Size"], nil, 5, { min = 1, max = 5, step = 1 }, nil, nil, nil, function() return not db.enable or not db[line].useCustomGlow end, function(info) local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Pixel Glow' end)
-	config.args.lines = ACH:Range(function(info) local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style == 'Pixel Glow' and L["Lines"] or L["Particles"] end, nil, 6, { min = 1, max = 20, step = 1 }, nil, nil, nil, function() return not db.enable or not db[line].useCustomGlow end, function(info) local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Pixel Glow' and style ~= 'Autocast Shine' end)
+	config.args.speed = ACH:Range(L["SPEED"], nil, 3, { min = -1, max = 1, softMin = -0.5, softMax = 0.5, step = .01, bigStep = .05 }, nil, nil, nil, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style == 'Proc Glow' end)
+	config.args.duration = ACH:Range(L["SPEED"], nil, 3, { min = 0.1, max = 2, step = 0.1 }, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Proc Glow' end)
+	config.args.size = ACH:Range(L["Size"], nil, 5, { min = 1, max = 5, step = 1 }, nil, nil, nil, function() local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Pixel Glow' end)
+	config.args.lines = ACH:Range(function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style == 'Pixel Glow' and L["Lines"] or L["Particles"] end, nil, 6, { min = 1, max = 20, step = 1 }, nil, nil, nil, function() local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Pixel Glow' and style ~= 'Autocast Shine' end)
 	config.args.startAnimation = ACH:Toggle(L["Start Animation"], nil, 7, nil, nil, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] local style = db[info[#info-2]][info[#info-1]].useStyle and db[info[#info-2]].customGlow.style or db.customGlow.style return style ~= 'Proc Glow' end)
 	config.args.spacer2 = ACH:Spacer(10, 'full')
-	config.args.useColor = ACH:Toggle(L["Custom Color"], nil, 11, nil, nil, nil, nil, nil, function() return not db.enable or not db[line].useCustomGlow end)
-	config.args.color = ACH:Color(L["COLOR"], nil, 12, true, nil, function(info) local c, d = db[line].customGlow[info[#info]], P.fun.lines[which][line].customGlow[info[#info]] return c.r, c.g, c.b, c.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local c = db[line].customGlow[info[#info]] c.r, c.g, c.b, c.a = r, g, b, a FUN:UpdateOptions() end, function(info) return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useColor end)
+	config.args.useColor = ACH:Toggle(L["Custom Color"], nil, 11, nil, nil, nil, nil, nil, function() local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end)
+	config.args.color = ACH:Color(L["COLOR"], nil, 12, true, nil, function(info) local db = E.db.fun.lines[which] local c, d = db[line].customGlow[info[#info]], P.fun.lines[which][line].customGlow[info[#info]] return c.r, c.g, c.b, c.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] local c = db[line].customGlow[info[#info]] c.r, c.g, c.b, c.a = r, g, b, a FUN:UpdateOptions() end, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useColor end)
 
 	return config
 end
@@ -110,8 +110,7 @@ local function GetOptionsTable_Line(which, line, order)
 	if not which or not line or not lines[line] then return end
 	order = order and order + 13 or 14
 
-	local db = E.db.fun.lines[which]
-	local config = ACH:Group(lines[line].name, nil, order, nil, function(info) return db[line][info[#info]] end, function(info, value) db[line][info[#info]] = value FUN:UpdateOptions() end, function(info) if lines[info[#info]] then return false else return not db.enable end end)
+	local config = ACH:Group(lines[line].name, nil, order, nil, function(info) local db = E.db.fun.lines[which] return db[line][info[#info]] end, function(info, value) local db = E.db.fun.lines[which] db[line][info[#info]] = value FUN:UpdateOptions() end, function(info) local db = E.db.fun.lines[which] if lines[info[#info]] then return false else return not db.enable end end)
 	config.args.header1 = ACH:Header(L["Line Settings"], 0)
 	if line == 'left' or line == 'right' then
 		config.args.xOffset = ACH:Range(L["xOffset"], format(L["This will adjust the %s vertical line's distance from the edge of the screen, which determines the length of the horizontal line as well."], lines[line].name), 1, lines[line].xOffset.values)
@@ -121,27 +120,26 @@ local function GetOptionsTable_Line(which, line, order)
 	end
 	config.args.width = ACH:Range(L["Width"], L["Determines the thickness of the line."], 3, { softMin = 2, min = 2, softMax = 50, max = 100, step = 1 })
 	config.args.spacer1 = ACH:Spacer(4, 'full')
-	config.args.borderColor = ACH:Color(L["Border Color"], nil, 5, true, nil, function(info) local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
-	config.args.backdropColor = ACH:Color(L["Backdrop Color"], nil, 6, true, nil, function(info) local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.borderColor = ACH:Color(L["Border Color"], nil, 5, true, nil, function(info) local db = E.db.fun.lines[which] local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.backdropColor = ACH:Color(L["Backdrop Color"], nil, 6, true, nil, function(info) local db = E.db.fun.lines[which] local t = db[line][info[#info]] local d = P.fun.lines[which][line][info[#info]] return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db[line][info[#info]] = {} local t = db[line][info[#info]] t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
 	config.args.spacer2 = ACH:Spacer(7, 'full')
-	config.args.useCustomGlow = ACH:Toggle(L["Use Custom Glow"], nil, 9, nil, nil, nil, nil, function(info, value) db[line][info[#info]] = value FUN:UpdateOptions() end)
+	config.args.useCustomGlow = ACH:Toggle(L["Use Custom Glow"], nil, 9, nil, nil, nil, nil, function(info, value) local db = E.db.fun.lines[which] db[line][info[#info]] = value FUN:UpdateOptions() end)
 
 	return config
 end
 
 local function GetOptionsTable_Lines(name, which, order)
 	if not which or not E.db.fun.lines[which] then return end
-	local db = E.db.fun.lines[which]
 	--* Tukui Top Lines
-	local config = ACH:Group(name, nil, order, 'tab', function(info) return db[info[#info]] end, function(info, value) FUN:StopAllGlows() db[info[#info]] = value FUN:UpdateOptions() end, function(info) if info[#info] == 'lines' or info[#info] == 'top' or info[#info] == 'bottom' then return false else return not db.enable end end)
+	local config = ACH:Group(name, nil, order, 'tab', function(info) local db = E.db.fun.lines[which] return db[info[#info]] end, function(info, value) local db = E.db.fun.lines[which] FUN:StopAllGlows() db[info[#info]] = value FUN:UpdateOptions() end, function(info) local db = E.db.fun.lines[which] if info[#info] == 'lines' or info[#info] == 'top' or info[#info] == 'bottom' then return false else return not db.enable end end)
 
 	config.args.enable = ACH:Toggle(L["Enable"], nil, 0, nil, nil, nil, nil, nil, function() return false end)
 	config.args.spacer = ACH:Spacer(1, 'full')
 
-	config.args.customGlow = ACH:Group(L["Custom Glow"], nil, 5, nil, function(info) return db.customGlow[info[#info]] end, function(info, value) FUN:StopAllGlows() db.customGlow[info[#info]] = value FUN:UpdateOptions() end)
+	config.args.customGlow = ACH:Group(L["Custom Glow"], nil, 5, nil, function(info) local db = E.db.fun.lines[which] return db.customGlow[info[#info]] end, function(info, value) local db = E.db.fun.lines[which] FUN:StopAllGlows() db.customGlow[info[#info]] = value FUN:UpdateOptions() end)
 	config.args.customGlow.inline = true
 	config.args.customGlow.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = name end end return tbl end)
-	config.args.customGlow.args.color = ACH:Color(L["COLOR"], nil, 2, true, nil, function(info) local c, d = db.customGlow[info[#info]], P.fun.lines[which].customGlow[info[#info]] return c.r, c.g, c.b, c.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) FUN:StopAllGlows() local c = db.customGlow[info[#info]] c.r, c.g, c.b, c.a = r, g, b, a FUN:UpdateOptions() end, function() return not db.enable end)
+	config.args.customGlow.args.color = ACH:Color(L["COLOR"], nil, 2, true, nil, function(info) local db = E.db.fun.lines[which] local c, d = db.customGlow[info[#info]], P.fun.lines[which].customGlow[info[#info]] return c.r, c.g, c.b, c.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] FUN:StopAllGlows() local c = db.customGlow[info[#info]] c.r, c.g, c.b, c.a = r, g, b, a FUN:UpdateOptions() end, function() local db = E.db.fun.lines[which] return not db.enable end)
 	config.args.customGlow.args.spacer = ACH:Spacer(3, 'full')
 
 	--! Top Left Line
@@ -155,8 +153,8 @@ local function GetOptionsTable_Lines(name, which, order)
 	config.args.left.args.header2 = ACH:Header(L["Cube Settings"], 20)
 	config.args.left.args.size = ACH:Range(L["Size"], nil, 21, { min = 2, max = 20, step = 1 }, nil, function(info) return cubeActionGroup(info, which, 'left') end, function(info, ...) cubeActionGroup(info, which, 'left', ...) end)
 	config.args.left.args.spacer4 = ACH:Spacer(24, 'full')
-	config.args.left.args.cubeBorderColor = ACH:Color(L["Border Color"], nil, 25, true, nil, function(info) local t = db.left.cube.borderColor local d = P.fun.lines[which].left.cube.borderColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db.left.cube.borderColor = {} local t = db.left.cube.borderColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
-	config.args.left.args.cubeBackdropColor = ACH:Color(L["Backdrop Color"], nil, 26, true, nil, function(info) local t = db.left.cube.backdropColor local d = P.fun.lines[which].left.cube.backdropColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db.left.cube.backdropColor = {} local t = db.left.cube.backdropColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.left.args.cubeBorderColor = ACH:Color(L["Border Color"], nil, 25, true, nil, function(info) local db = E.db.fun.lines[which] local t = db.left.cube.borderColor local d = P.fun.lines[which].left.cube.borderColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db.left.cube.borderColor = {} local t = db.left.cube.borderColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.left.args.cubeBackdropColor = ACH:Color(L["Backdrop Color"], nil, 26, true, nil, function(info) local db = E.db.fun.lines[which] local t = db.left.cube.backdropColor local d = P.fun.lines[which].left.cube.backdropColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db.left.cube.backdropColor = {} local t = db.left.cube.backdropColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
 
 	--! Top Horizontal Line
 	config.args.horizontal = GetOptionsTable_Line(which, 'horizontal', 2)
@@ -173,8 +171,8 @@ local function GetOptionsTable_Lines(name, which, order)
 	config.args.right.args.header2 = ACH:Header(L["Cube Settings"], 20)
 	config.args.right.args.size = ACH:Range(L["Size"], nil, 21, { min = 2, max = 20, step = 1 }, nil, function(info) return cubeActionGroup(info, which, 'right') end, function(info, ...) cubeActionGroup(info, which, 'right', ...) end)
 	config.args.right.args.spacer4 = ACH:Spacer(24, 'full')
-	config.args.right.args.cubeBorderColor = ACH:Color(L["Border Color"], nil, 25, true, nil, function(info) local t = db.right.cube.borderColor local d = P.fun.lines[which].right.cube.borderColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db.right.cube.borderColor = {} local t = db.right.cube.borderColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
-	config.args.right.args.cubeBackdropColor = ACH:Color(L["Backdrop Color"], nil, 26, true, nil, function(info) local t = db.right.cube.backdropColor local d = P.fun.lines[which].right.cube.backdropColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) db.right.cube.backdropColor = {} local t = db.right.cube.backdropColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.right.args.cubeBorderColor = ACH:Color(L["Border Color"], nil, 25, true, nil, function(info) local db = E.db.fun.lines[which] local t = db.right.cube.borderColor local d = P.fun.lines[which].right.cube.borderColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db.right.cube.borderColor = {} local t = db.right.cube.borderColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
+	config.args.right.args.cubeBackdropColor = ACH:Color(L["Backdrop Color"], nil, 26, true, nil, function(info) local db = E.db.fun.lines[which] local t = db.right.cube.backdropColor local d = P.fun.lines[which].right.cube.backdropColor return t.r, t.g, t.b, t.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] db.right.cube.backdropColor = {} local t = db.right.cube.backdropColor t.r, t.g, t.b, t.a = r, g, b, a FUN:UpdateOptions() end)
 
 	return config
 end
