@@ -157,7 +157,7 @@ function FUN:SetupTukuiProfile(newProfile)
 	E.db.unitframe.colors = E:CopyTable({}, P.unitframe.colors)
 	E.db.unitframe.colors.healthclass = true
 	E.db.unitframe.colors.transparentHealth = false
-	if locale == 'ruRU' then
+	if E.locale == 'ruRU' then
 		E.db.unitframe.font = 'PT Sans Narrow'
 	else
 		E.db.unitframe.font = 'Tukui Unitframes'
@@ -459,9 +459,8 @@ function FUN:SetupTukuiProfile(newProfile)
 	E.db.actionbar.barPet.backdropSpacing = 5
 
 	--* Nameplates (General)
-	E.db.nameplates.filters.ElvUI_Target.triggers.enable = false
-	E.db.nameplates.plateSize.enemyHeight = 35
-	E.db.nameplates.plateSize.enemyWidth = 128
+	E.db.nameplates.clickSize.enemyHeight = 35
+	E.db.nameplates.clickSize.enemyWidth = 128
 	E.db.nameplates.statusbar = 'Tukui Style'
 
 	--* Enemy NPC

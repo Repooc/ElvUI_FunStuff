@@ -107,7 +107,7 @@ function FUN:SetupHelloKitty(newProfile)
 		E.db.datatexts.panels.RightChatDataPanel[2] = 'Volume'
 
 		--* Unitframe (General)
-		if locale == 'ruRU' then
+		if E.locale == 'ruRU' then
 			E.db.unitframe.font = 'PT Sans Narrow'
 		else
 			E.db.unitframe.font = 'Tukui Unitframes'
@@ -403,8 +403,8 @@ function FUN:SetupHelloKitty(newProfile)
 		E.db.movers['ElvUF_TargetTargetMover'] = 'BOTTOM,ElvAB_1,TOP,0,15'
 		E.db.movers['ElvUIBagMover'] = 'BOTTOMRIGHT,RightChatPanel,BOTTOMRIGHT,0,26'
 		E.db.movers['ElvUIBankMover'] = 'BOTTOMLEFT,LeftChatPanel,BOTTOMLEFT,0,26'
-		E.db.movers['ExperienceBarMover'] = 'TOP,TukuiCubeLeft,BOTTOM,0,-12'
-		E.db.movers['HonorBarMover'] = 'TOP,TukuiCubeRight,BOTTOM,0,-12'
+		E.db.movers['ExperienceBarMover'] = 'TOP,TukuiCubeBottomLeft,BOTTOM,0,-12'
+		E.db.movers['HonorBarMover'] = 'TOP,TukuiCubeBottomRight,BOTTOM,0,-12'
 		E.db.movers['LeftChatMover'] = 'BOTTOMLEFT,ElvUIParent,BOTTOMLEFT,35,20'
 		E.db.movers['MinimapMover'] = 'TOPRIGHT,ElvUIParent,TOPRIGHT,-21,-21'
 		E.db.movers['PetAB'] = 'RIGHT,ElvAB_4,LEFT,-1,0'
