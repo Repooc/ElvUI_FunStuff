@@ -32,13 +32,11 @@ function FUN:SetupTukuiProfile(newProfile)
 	--* Auras
 	E.db.auras.buffs.horizontalSpacing = 4
 	E.db.auras.buffs.size = 28
-	E.db.auras.buffs.timeFont = 'Tukui Actionbars'
-	E.db.auras.buffs.timeFontOutline = 'OUTLINE'
-	E.db.auras.buffs.timeFontSize = 10
 	E.db.auras.debuffs.size = 30
-	E.db.auras.debuffs.timeFont = 'Tukui Actionbars'
-	E.db.auras.debuffs.timeFontOutline = 'OUTLINE'
-	E.db.auras.debuffs.timeFontSize = 10
+	E.db.cooldown.auras.font = 'Tukui Actionbars'
+	E.db.cooldown.auras.fontOutline = 'OUTLINE'
+	E.db.cooldown.auras.fontSize = 10
+	E:CooldownSettings('auras')
 
 	--* Bag
 	E.db.bags.bagWidth = 412
@@ -83,7 +81,6 @@ function FUN:SetupTukuiProfile(newProfile)
 	end
 	E.db.unitframe.fontOutline = 'OUTLINE'
 	E.db.unitframe.fontSize = 14
-	E.db.unitframe.smartRaidFilter = false
 	E.db.unitframe.statusbar = 'Tukui Style'
 
 	--* Player
