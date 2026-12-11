@@ -1,4 +1,4 @@
-local E = unpack(ElvUI)
+local E, L = unpack(ElvUI)
 local LCG = E.Libs.CustomGlow
 
 local FUN = E:GetModule('ElvUI_FunStuff')
@@ -281,6 +281,6 @@ end
 function FUN:InitializeTukui()
 	FUN:SecureHook(E:GetModule('Chat'), 'PositionChats', 'UpdateTukuiPanels')
 	if not E.db.fun.tukui.enable then return end
-	FUN:Print("|cffFF8000Tukui|r: |cff00FF00Enabled|r")
+	FUN:Print('|cffFF8000Tukui|r: |cff00FF00'..L["Enabled"]..'|r')
 	FUN:UpdateTukuiPanels()
 end

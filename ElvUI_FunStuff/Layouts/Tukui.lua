@@ -551,6 +551,5 @@ function FUN:SetupTukuiProfile(newProfile)
 	E.db.movers['ZoneAbility'] = 'BOTTOM,ElvUIParent,BOTTOM,150,300'
 
 	E:UpdateAll()
-	-- FUN:Print(L["Profile has been setup and loaded."])
-
+	FUN:Print(L["Profile has been set up and loaded."])
 end

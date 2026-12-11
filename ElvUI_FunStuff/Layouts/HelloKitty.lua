@@ -439,5 +439,5 @@ function FUN:SetupHelloKitty(newProfile)
 	-- E:StaticPopup_Show('HELLO_KITTY_END')
 
 	E:UpdateAll()
-	FUN:Print(L["Profile has been setup and loaded."])
+	FUN:Print(L["Profile has been set up and loaded."])
 end

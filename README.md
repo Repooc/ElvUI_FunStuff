@@ -1,6 +1,6 @@
 # FunStuff for ElvUI
 
-Bring back the playful side of ElvUI with Hello Kitty, a Tukui-inspired layout, dancing kitties, and the Harlem Shake” inspired by ElvUI's past April Fools jokes.
+Bring back the playful side of ElvUI with Hello Kitty, a Tukui-inspired layout, dancing kitties, and the Harlem Shake, inspired by ElvUI's past April Fools jokes.
 
 ## Features
 
@@ -18,7 +18,7 @@ Choose a full makeover or just the extras you enjoy. Layouts, kitties, and decor
 
 Install FunStuff with your addon manager, or place the `ElvUI_FunStuff` folder in your WoW client's `Interface/AddOns` folder. Enable the addon and follow the optional setup wizard when you log in.
 
-To change your choices later, open ElvUI options with `/ec`, then go to **Repooc Reforged Plugins â†’ FunStuff**.
+To change your choices later, open ElvUI options with `/ec`, then go to **Repooc Reforged Plugins → FunStuff**.
 
 - **Install Full Layout** sets up a Hello Kitty or Tukui layout in its own named profile. Existing profiles require confirmation before changes are applied. Finish setup with **Finish and Reload**.
 - **Apply Theme** adds the Hello Kitty colors, chat backgrounds, and dancing kitties to your current profile while keeping your frame positions.
@@ -47,6 +47,10 @@ Appearance may vary with your ElvUI settings and screen size.
 ## Need help?
 
 Visit the [Repooc Reforged Discord](https://repoocreforged.dev/discord) or [report an issue on GitHub](https://github.com/Repooc/ElvUI_FunStuff/issues). When reporting a problem, include your WoW version, ElvUI and FunStuff versions, and any error message.
+
+## Translations
+
+Each file in `ElvUI_FunStuff/Locales` lists the same FunStuff-specific keys. To translate a language, replace `true` with translated text and translate the English values assigned to `FUN_CREDITS` and `FUNSTUFF_INSTALL_WELCOME`. Keep the keys, `%s` placeholders, `\n` escapes, and color codes unchanged. ElvUI supplies its own shared labels. English (enUS) also covers enGB; esES and esMX have separate files.
 
 ## Credits
 

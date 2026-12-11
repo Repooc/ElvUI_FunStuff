@@ -1,4 +1,4 @@
-local E = unpack(ElvUI)
+local E, L = unpack(ElvUI)
 local FUN = E:GetModule('ElvUI_FunStuff')
 local _G = _G
 local CreateFrame = CreateFrame
@@ -87,6 +87,6 @@ end
 
 function FUN:InitializeHelloKitty()
 	if not E.db.fun.hellokitty.enable then return end
-	FUN:Print("|cffDF4CBCHello Kitty|r: |cff00FF00Enabled|r")
+	FUN:Print('|cffDF4CBCHello Kitty|r: |cff00FF00'..L["Enabled"]..'|r')
 	FUN:CreateKittys()
 end

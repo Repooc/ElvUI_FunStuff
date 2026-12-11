@@ -27,7 +27,7 @@ end
 
 E.PopupDialogs.FUN_PROFILE_WARNING = {
 	button1 = L["Apply Changes"],
-	button2 = L["CANCEL"],
+	button2 = CANCEL,
 	OnAccept = function(_, data)
 		if data and FUN.availLayouts[data.layout] then
 			ApplyProfile(data)

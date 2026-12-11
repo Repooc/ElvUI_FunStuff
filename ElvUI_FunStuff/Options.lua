@@ -64,7 +64,7 @@ local function GetOptionsTable_CustomGlow(which, line)
 	local config = ACH:Group(L["Custom Glow"], nil, 10, nil, function(info) local db = E.db.fun.lines[which] return db[line].customGlow[info[#info]] end, function(info, value) local db = E.db.fun.lines[which] FUN:StopAllGlows() db[line].customGlow[info[#info]] = value FUN:UpdateOptions() end, function() local db = E.db.fun.lines[which] return not db[line].useCustomGlow end)
 	config.inline = true
 	config.args.useStyle = ACH:Toggle(L["Custom Style"], nil, 0, nil, nil, nil, nil, nil, function() local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end)
-	config.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = name end end return tbl end, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useStyle end)
+	config.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = L[name] end end return tbl end, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow or not db[line].customGlow.useStyle end)
 	config.args.spacer1 = ACH:Spacer(2, 'full')
 	config.args.speed = ACH:Range(L["SPEED"], nil, 3, { min = -1, max = 1, softMin = -0.5, softMax = 0.5, step = .01, bigStep = .05 }, nil, nil, nil, function(info) local db = E.db.fun.lines[which] return not db.enable or not db[line].useCustomGlow end, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style == 'Proc Glow' end)
 	config.args.duration = ACH:Range(L["SPEED"], nil, 3, { min = 0.1, max = 2, step = 0.1 }, nil, nil, nil, nil, function(info) local db = E.db.fun.lines[which] local style = db[line].customGlow.useStyle and db[line].customGlow.style or db.customGlow.style return style ~= 'Proc Glow' end)
@@ -113,10 +113,10 @@ local function GetOptionsTable_Line(which, line, order)
 	local config = ACH:Group(lines[line].name, nil, order, nil, function(info) local db = E.db.fun.lines[which] return db[line][info[#info]] end, function(info, value) local db = E.db.fun.lines[which] db[line][info[#info]] = value FUN:UpdateOptions() end, function(info) local db = E.db.fun.lines[which] if lines[info[#info]] then return false else return not db.enable end end)
 	config.args.header1 = ACH:Header(L["Line Settings"], 0)
 	if line == 'left' or line == 'right' then
-		config.args.xOffset = ACH:Range(L["Horizontal Offset"], format(L["This will adjust the %s vertical line's distance from the edge of the screen, which determines the length of the horizontal line as well."], lines[line].name), 1, lines[line].xOffset.values)
+		config.args.xOffset = ACH:Range(L["Horizontal Offset"], format(L["Moves the %s vertical line toward or away from the edge of the screen. This also changes the length of the horizontal line."], lines[line].name), 1, lines[line].xOffset.values)
 		config.args.length = ACH:Range(L["Length"], nil, 2, { softMin = 5, min = 2, softMax = 250, max = 500, step = 1 })
 	elseif line == 'horizontal' then
-		config.args.yOffset = ACH:Range(L["Vertical Offset"], L["This will adjust the Horizontal line's distance from the edge of the screen."], 1, lines[line][which].yOffset.values)
+		config.args.yOffset = ACH:Range(L["Vertical Offset"], L["Moves the horizontal line toward or away from the edge of the screen."], 1, lines[line][which].yOffset.values)
 	end
 	config.args.width = ACH:Range(L["Thickness"], L["Thickness of the line."], 3, { softMin = 2, min = 2, softMax = 50, max = 100, step = 1 })
 	config.args.spacer1 = ACH:Spacer(4, 'full')
@@ -138,7 +138,7 @@ local function GetOptionsTable_Lines(name, which, order)
 
 	config.args.customGlow = ACH:Group(L["Custom Glow"], nil, 5, nil, function(info) local db = E.db.fun.lines[which] return db.customGlow[info[#info]] end, function(info, value) local db = E.db.fun.lines[which] FUN:StopAllGlows() db.customGlow[info[#info]] = value FUN:UpdateOptions() end)
 	config.args.customGlow.inline = true
-	config.args.customGlow.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = name end end return tbl end)
+	config.args.customGlow.args.style = ACH:Select(L["Style"], nil, 1, function() local tbl = {} for _, name in next, E.Libs.CustomGlow.glowList do if name == 'Pixel Glow' or name == 'Autocast Shine' then tbl[name] = L[name] end end return tbl end)
 	config.args.customGlow.args.color = ACH:Color(L["COLOR"], nil, 2, true, nil, function(info) local db = E.db.fun.lines[which] local c, d = db.customGlow[info[#info]], P.fun.lines[which].customGlow[info[#info]] return c.r, c.g, c.b, c.a, d.r, d.g, d.b, d.a end, function(info, r, g, b, a) local db = E.db.fun.lines[which] FUN:StopAllGlows() local c = db.customGlow[info[#info]] c.r, c.g, c.b, c.a = r, g, b, a FUN:UpdateOptions() end, function() local db = E.db.fun.lines[which] return not db.enable end)
 	config.args.customGlow.args.spacer = ACH:Spacer(3, 'full')
 
@@ -180,20 +180,20 @@ end
 local function GetMainCategory()
 	local rrp = E.Options.args.rrp
 	if not rrp then
-		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9Plugins|r', nil, 6)
+		rrp = ACH:Group(L["|cff00FF98Repooc Reforged|r |cffA330C9Plugins|r"], nil, 6)
 		E.Options.args.rrp = rrp
 	end
 
 	-- Share the legacy library's category without replacing other plugins or Help.
 	if not rrp.args.help then
-		local help = ACH:Group('Help', nil, 99)
+		local help = ACH:Group(L["Help"], nil, 99)
 		rrp.args.help = help
-		help.args.support = ACH:Group('Support', nil, 1)
+		help.args.support = ACH:Group(L["Support"], nil, 1)
 		help.args.support.inline = true
 		local links = {
-			{ 'curse', 'AddOns on Curseforge', 'https://legacy.curseforge.com/members/repooc/projects' },
-			{ 'wago', 'AddOns on Wago', 'https://addons.wago.io/user/Repooc' },
-			{ 'discord', 'Discord', 'https://repoocreforged.dev/discord' }
+			{ 'curse', L["AddOns on CurseForge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
+			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
 		}
 		for index, link in ipairs(links) do
 			local url = link[3]
@@ -209,9 +209,9 @@ local function GetMainCategory()
 			'Tsxy'
 		}
 		table.sort(supporters, function(a, b) return E:StripString(a) < E:StripString(b) end)
-		help.args.supporters = ACH:Group('Supporters', nil, 8)
+		help.args.supporters = ACH:Group(L["Supporters"], nil, 8)
 		help.args.supporters.inline = true
-		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9Community|r|n'..table.concat(supporters, '|n'), 1, 'medium')
+		help.args.supporters.args.string = ACH:Description(L["|cff00FF98Repooc Reforged|r |cffA330C9Community|r"]..'|n'..table.concat(supporters, '|n'), 1, 'medium')
 	end
 
 	return rrp
@@ -254,11 +254,11 @@ local function configTable()
 	fun.args.lines = Lines
 
 	--* Tukui Top Lines
-	local top = GetOptionsTable_Lines('|cffFF8000Top|r Lines', 'top', 1)
+	local top = GetOptionsTable_Lines(L["|cffFF8000Top|r Lines"], 'top', 1)
 	Lines.args.top = top
 
 	--* Tukui Bottom Lines
-	local bottom = GetOptionsTable_Lines('|cffFF8000Bottom|r Lines', 'bottom', 2)
+	local bottom = GetOptionsTable_Lines(L["|cffFF8000Bottom|r Lines"], 'bottom', 2)
 	Lines.args.bottom = bottom
 
 	local Help = ACH:Group(L["Help"], nil, 99, nil, nil, nil, false)
@@ -268,7 +268,7 @@ local function configTable()
 	Help.args.support = Support
 	Support.inline = true
 	Support.args.wago = ACH:Execute(L["Wago Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://addons.wago.io/addons/fun-stuff-elvui-plugin') end, nil, nil, 140)
-	Support.args.curse = ACH:Execute(L["Curseforge Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/fun-stuff-elvui-plugin') end, nil, nil, 140)
+	Support.args.curse = ACH:Execute(L["CurseForge Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/fun-stuff-elvui-plugin') end, nil, nil, 140)
 	Support.args.git = ACH:Execute(L["Ticket Tracker"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_FunStuff/issues') end, nil, nil, 140)
 	-- Support.args.discord = ACH:Execute(L["Discord"], nil, 3, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://discord.gg/') end, nil, nil, 140, nil, nil, true)
 

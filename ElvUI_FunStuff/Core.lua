@@ -31,7 +31,7 @@ end
 FUN.version, FUN.versionString, FUN.versionDev, FUN.versionGit = FUN:ParseVersionString()
 
 E.PopupDialogs.FUN_HARLEM_SHAKE = {
-	text = L["ElvUI needs to perform database optimizations please be patient."],
+	text = L["ElvUI needs to perform database optimizations. Please be patient."],
 	button1 = OKAY,
 	OnAccept = function(popup)
 		if E.isMassiveShaking then
